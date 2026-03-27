@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combo Builder - Bloom & Glow</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Bloom & Glow</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="flowers.html">Flowers</a></li>
+                <li><a href="candles.html">Candles</a></li>
+                <li><a href="combo-builder.html" class="active">Combo Builder</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html" class="cart-link">🛒 <span id="cartCount">0</span></a></li>
+            </ul>
+            <div class="mobile-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Build Your Custom Gift Combo</h1>
+            <p>Create a personalized gift by selecting flowers, candles, and adding your message.</p>
+        </div>
+    </section>
+
+    <!-- Combo Builder Section -->
+    <section class="combo-builder-section">
+        <div class="container">
+            <div class="builder-grid">
+                <!-- Step 1: Choose Flowers -->
+                <div class="builder-step">
+                    <h2>Step 1: Choose a Flower Bouquet</h2>
+                    <div class="selection-grid">
+                        <!-- Flower Option 1 -->
+                        <div class="selection-card" onclick="selectFlower('Red Rose Bouquet', 250)">
+                            <div class="selection-image">🌹</div>
+                            <h4>Red Rose Bouquet</h4>
+                            <p>₹ 250</p>
+                        </div>
+                        
+                        <!-- Flower Option 2 -->
+                        <div class="selection-card" onclick="selectFlower('Pink Lily Bouquet', 300)">
+                            <div class="selection-image">🌷</div>
+                            <h4>Pink Lily Bouquet</h4>
+                            <p>₹ 300</p>
+                        </div>
+                        
+                        <!-- Flower Option 3 -->
+                        <div class="selection-card" onclick="selectFlower('Yellow Tulip Bouquet', 280)">
+                            <div class="selection-image">🌻</div>
+                            <h4>Yellow Tulip Bouquet</h4>
+                            <p>₹ 280</p>
+                        </div>
+                        
+                        <!-- Flower Option 4 -->
+                        <div class="selection-card" onclick="selectFlower('Elegant Orchid Bouquet', 450)">
+                            <div class="selection-image">🌺</div>
+                            <h4>Elegant Orchid Bouquet</h4>
+                            <p>₹ 450</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Choose Candles -->
+                <div class="builder-step">
+                    <h2>Step 2: Choose a Scented Candle</h2>
+                    <div class="selection-grid">
+                        <!-- Candle Option 1 -->
+                        <div class="selection-card" onclick="selectCandle('Lavender Dream Candle', 180)">
+                            <div class="selection-image">🕯️</div>
+                            <h4>Lavender Dream</h4>
+                            <p>₹ 180</p>
+                        </div>
+                        
+                        <!-- Candle Option 2 -->
+                        <div class="selection-card" onclick="selectCandle('Vanilla Heaven Candle', 200)">
+                            <div class="selection-image">🕯️</div>
+                            <h4>Vanilla Heaven</h4>
+                            <p>₹ 200</p>
+                        </div>
+                        
+                        <!-- Candle Option 3 -->
+                        <div class="selection-card" onclick="selectCandle('Rose Garden Candle', 220)">
+                            <div class="selection-image">🕯️</div>
+                            <h4>Rose Garden</h4>
+                            <p>₹ 220</p>
+                        </div>
+                        
+                        <!-- Candle Option 4 -->
+                        <div class="selection-card" onclick="selectCandle('Coffee Delight Candle', 190)">
+                            <div class="selection-image">🕯️</div>
+                            <h4>Coffee Delight</h4>
+                            <p>₹ 190</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Add Personalized Message -->
+                <div class="builder-step">
+                    <h2>Step 3: Add a Personalized Message</h2>
+                    <textarea id="personalMessage" class="message-input" placeholder="Type your message here..." rows="5"></textarea>
+                </div>
+            </div>
+
+            <!-- Combo Preview Box -->
+            <div class="combo-preview">
+                <h2>Your Gift Combo Preview</h2>
+                <div class="preview-content">
+                    <div class="preview-item">
+                        <strong>Flower:</strong> <span id="selectedFlower">Not selected</span>
+                    </div>
+                    <div class="preview-item">
+                        <strong>Candle:</strong> <span id="selectedCandle">Not selected</span>
+                    </div>
+                    <div class="preview-item">
+                        <strong>Message:</strong> <span id="previewMessage">No message yet</span>
+                    </div>
+                    <div class="preview-total">
+                        <strong>Total:</strong> ₹ <span id="comboTotal">0</span>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="addComboToCart()">Add Combo to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Bloom & Glow | Crafted with love 💜</p>
+    </footer>
+
+    <!-- Link to Main JavaScript -->
+    <script src="script.js"></script>
+    
+    <!-- Combo Builder Specific JavaScript -->
+    <script>
+        // Variables to store selected items
+        let selectedFlowerData = null;
+        let selectedCandleData = null;
+
+        // Function to select a flower
+        function selectFlower(name, price) {
+            selectedFlowerData = { name, price };
+            document.getElementById('selectedFlower').textContent = name + ' - ₹' + price;
+            updateComboTotal();
+
+            // Visual feedback - remove 'selected' class from all flower cards
+            document.querySelectorAll('.builder-step:nth-child(1) .selection-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            // Add 'selected' class to clicked card
+            event.currentTarget.classList.add('selected');
+        }
+
+        // Function to select a candle
+        function selectCandle(name, price) {
+            selectedCandleData = { name, price };
+            document.getElementById('selectedCandle').textContent = name + ' - ₹' + price;
+            updateComboTotal();
+
+            // Visual feedback - remove 'selected' class from all candle cards
+            document.querySelectorAll('.builder-step:nth-child(2) .selection-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            // Add 'selected' class to clicked card
+            event.currentTarget.classList.add('selected');
+        }
+
+        // Function to update the total price
+        function updateComboTotal() {
+            const flowerPrice = selectedFlowerData ? selectedFlowerData.price : 0;
+            const candlePrice = selectedCandleData ? selectedCandleData.price : 0;
+            const total = flowerPrice + candlePrice;
+            document.getElementById('comboTotal').textContent = total;
+        }
+
+        // Update message preview in real-time as user types
+        document.getElementById('personalMessage').addEventListener('input', function() {
+            const message = this.value.trim();
+            document.getElementById('previewMessage').textContent = message || 'No message yet';
+        });
+
+        // Function to add combo to cart
+        function addComboToCart() {
+            // Check if both items are selected
+            if (!selectedFlowerData || !selectedCandleData) {
+                alert('Please select both a flower bouquet and a candle!');
+                return;
+            }
+
+            const message = document.getElementById('personalMessage').value.trim();
+
+            // Create combo object
+            const combo = {
+                id: Date.now(),
+                type: 'combo',
+                flower: selectedFlowerData,
+                candle: selectedCandleData,
+                message: message,
+                total: selectedFlowerData.price + selectedCandleData.price
+            };
+
+            // Get existing cart from localStorage
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.push(combo);
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            // Update cart count
+            updateCartCount();
+            alert('Gift combo added to cart!');
+
+            // Reset selections
+            selectedFlowerData = null;
+            selectedCandleData = null;
+            document.getElementById('personalMessage').value = '';
+            document.getElementById('selectedFlower').textContent = 'Not selected';
+            document.getElementById('selectedCandle').textContent = 'Not selected';
+            document.getElementById('previewMessage').textContent = 'No message yet';
+            document.getElementById('comboTotal').textContent = '0';
+
+            // Remove visual selection
+            document.querySelectorAll('.selection-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candles - Bloom & Glow</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Bloom & Glow</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="flowers.html">Flowers</a></li>
+                <li><a href="candles.html" class="active">Candles</a></li>
+                <li><a href="combo-builder.html">Combo Builder</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html" class="cart-link">🛒 <span id="cartCount">0</span></a></li>
+            </ul>
+            <div class="mobile-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Soothing Scented Candles</h1>
+            <p>Handcrafted aromatic candles to light up the mood.</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <!-- Sidebar with Categories -->
+            <aside class="sidebar">
+                <h3>Categories</h3>
+                <ul class="category-list">
+                    <li><a href="#" class="active">All Candles</a></li>
+                    <li><a href="#">Lavender</a></li>
+                    <li><a href="#">Vanilla</a></li>
+                    <li><a href="#">Rose</a></li>
+                    <li><a href="#">Coffee</a></li>
+                </ul>
+            </aside>
+
+            <!-- Products Grid -->
+            <div class="products-grid">
+                <!-- Product 1: Lavender Dream Candle -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="image-placeholder">🕯️</div>
+                    </div>
+                    <h3>Lavender Dream Candle</h3>
+                    <p class="product-price">₹ 180</p>
+                    <button class="btn-add-cart" onclick="addToCart('Lavender Dream Candle', 180, 'candle')">Add to Cart</button>
+                </div>
+
+                <!-- Product 2: Vanilla Heaven Candle -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="image-placeholder">🕯️</div>
+                    </div>
+                    <h3>Vanilla Heaven Candle</h3>
+                    <p class="product-price">₹ 200</p>
+                    <button class="btn-add-cart" onclick="addToCart('Vanilla Heaven Candle', 200, 'candle')">Add to Cart</button>
+                </div>
+
+                <!-- Product 3: Rose Garden Candle -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="image-placeholder">🕯️</div>
+                    </div>
+                    <h3>Rose Garden Candle</h3>
+                    <p class="product-price">₹ 220</p>
+                    <button class="btn-add-cart" onclick="addToCart('Rose Garden Candle', 220, 'candle')">Add to Cart</button>
+                </div>
+
+                <!-- Product 4: Elegant Orchid Breeze -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="image-placeholder">🕯️</div>
+                    </div>
+                    <h3>Elegant Orchid Breeze</h3>
+                    <p class="product-price">₹ 240</p>
+                    <button class="btn-add-cart" onclick="addToCart('Elegant Orchid Breeze', 240, 'candle')">Add to Cart</button>
+                </div>
+
+                <!-- Product 5: Coffee Delight Candle -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="image-placeholder">🕯️</div>
+                    </div>
+                    <h3>Coffee Delight Candle</h3>
+                    <p class="product-price">₹ 190</p>
+                    <button class="btn-add-cart" onclick="addToCart('Coffee Delight Candle', 190, 'candle')">Add to Cart</button>
+                </div>
+
+                <!-- Product 6: Sandalwood Serenity -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="image-placeholder">🕯️</div>
+                    </div>
+                    <h3>Sandalwood Serenity</h3>
+                    <p class="product-price">₹ 230</p>
+                    <button class="btn-add-cart" onclick="addToCart('Sandalwood Serenity', 230, 'candle')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Bloom & Glow | Crafted with love 💜</p>
+    </footer>
+
+    <!-- Link to JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>

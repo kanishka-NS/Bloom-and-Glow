@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowers - Bloom & Glow</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar (Same as index.html) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Bloom & Glow</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="flowers.html" class="active">Flowers</a></li>
+                <li><a href="candles.html">Candles</a></li>
+                <li><a href="combo-builder.html">Combo Builder</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html" class="cart-link">🛒 <span id="cartCount">0</span></a></li>
+            </ul>
+            <div class="mobile-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Beautiful Flower Bouquets</h1>
+            <p>Freshly arranged bouquets for any special occasion.</p>
+        </div>
+    </section>
+
+    <!-- Products Section with Sidebar and Grid -->
+    <section class="products-section">
+        <div class="container">
+            <!-- Sidebar with Categories -->
+            <aside class="sidebar">
+                <h3>Categories</h3>
+                <ul class="category-list">
+                    <li><a href="#" class="active">All Flowers</a></li>
+                    <li><a href="#">Roses</a></li>
+                    <li><a href="#">Tulips</a></li>
+                    <li><a href="#">Mixed</a></li>
+                    <li><a href="#">Orchids</a></li>
+                </ul>
+            </aside>
+
+            <!-- Products Grid -->
+            <div class="products-grid">
+                <!-- Product 1: Red Rose Bouquet -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="image-placeholder">🌹</div>
+                    </div>
+                    <h3>Red Rose Bouquet</h3>
+                    <p class="product-price">₹ 250</p>
+                    <button class="btn-add-cart" onclick="addToCart('Red Rose Bouquet', 250, 'flower')">Add to Cart</button>
+                </div>
+
+                <!-- Product 2: Pink Lily Bouquet -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="image-placeholder">🌷</div>
+                    </div>
+                    <h3>Pink Lily Bouquet</h3>
+                    <p class="product-price">₹ 300</p>
+                    <button class="btn-add-cart" onclick="addToCart('Pink Lily Bouquet', 300, 'flower')">Add to Cart</button>
+                </div>
+
+                <!-- Product 3: Yellow Tulip Bouquet -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="image-placeholder">🌻</div>
+                    </div>
+                    <h3>Yellow Tulip Bouquet</h3>
+                    <p class="product-price">₹ 280</p>
+                    <button class="btn-add-cart" onclick="addToCart('Yellow Tulip Bouquet', 280, 'flower')">Add to Cart</button>
+                </div>
+
+                <!-- Product 4: Elegant Orchid Bouquet -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="image-placeholder">🌺</div>
+                    </div>
+                    <h3>Elegant Orchid Bouquet</h3>
+                    <p class="product-price">₹ 450</p>
+                    <button class="btn-add-cart" onclick="addToCart('Elegant Orchid Bouquet', 450, 'flower')">Add to Cart</button>
+                </div>
+
+                <!-- Product 5: Mixed Garden Bouquet -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="image-placeholder">💐</div>
+                    </div>
+                    <h3>Mixed Garden Bouquet</h3>
+                    <p class="product-price">₹ 320</p>
+                    <button class="btn-add-cart" onclick="addToCart('Mixed Garden Bouquet', 320, 'flower')">Add to Cart</button>
+                </div>
+
+                <!-- Product 6: Cherry Blossom Bouquet -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="image-placeholder">🌸</div>
+                    </div>
+                    <h3>Cherry Blossom Bouquet</h3>
+                    <p class="product-price">₹ 380</p>
+                    <button class="btn-add-cart" onclick="addToCart('Cherry Blossom Bouquet', 380, 'flower')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Bloom & Glow | Crafted with love 💜</p>
+    </footer>
+
+    <!-- Link to JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
